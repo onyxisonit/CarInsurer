@@ -1,15 +1,16 @@
 package com.insurer.entities;
 
+import java.math.BigDecimal;
 public class Policy {
     private String policyId;
     private String customerId;
     private String coverageDetails;
-    private double premiumAmount;
+    private BigDecimal premiumAmount;
 
     public Policy() {
     }
     
-    public Policy(String policyId, String customerId, String coverageDetails, double premiumAmount) {
+    public Policy(String policyId, String customerId, String coverageDetails, BigDecimal premiumAmount) {
         this.policyId = policyId;
         this.customerId = customerId;
         this.coverageDetails = coverageDetails;
@@ -40,11 +41,11 @@ public class Policy {
         this.coverageDetails = coverageDetails;
     }
 
-    public double getPremiumAmount() {
+    public BigDecimal getPremiumAmount() {
         return premiumAmount;
     }
 
-    public void setPremiumAmount(double premiumAmount) {
+    public void setPremiumAmount(BigDecimal premiumAmount) {
         this.premiumAmount = premiumAmount;
     }
 }

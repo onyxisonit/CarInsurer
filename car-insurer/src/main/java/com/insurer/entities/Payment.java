@@ -1,17 +1,18 @@
 package com.insurer.entities;
 
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 public class Payment {
     private String paymentId;
     private String policyId;
-    private double amount;
+    private BigDecimal amount;
     private LocalDateTime paymentDate;
 
     public Payment() {
     }
     
-    public Payment(String paymentId, String policyId, double amount, LocalDateTime paymentDate) {
+    public Payment(String paymentId, String policyId, BigDecimal amount, LocalDateTime paymentDate) {
         this.paymentId = paymentId;
         this.policyId = policyId;
         this.amount = amount;
@@ -34,11 +35,11 @@ public class Payment {
         this.policyId = policyId;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 

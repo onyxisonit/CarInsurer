@@ -1,5 +1,6 @@
 package com.insurer.utils;
 import com.insurer.entities.Policy;
+import java.math.BigDecimal;
 
 public class DefensiveProgrammingUtil {
 
@@ -15,8 +16,8 @@ public class DefensiveProgrammingUtil {
         }
     }
 
-    public static void validatePositiveNumber(double number, String message) {
-        if (number <= 0) {
+    public static void validatePositiveNumber(BigDecimal number, String message) {
+        if (number.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException(message);
         }
     }
@@ -51,13 +52,13 @@ public class DefensiveProgrammingUtil {
             throw new IllegalArgumentException("Coverage details cannot be null or empty");
         }
 
-        if (p.getPremiumAmount() <= 0) {
+        if (p.getPremiumAmount() == null || p.getPremiumAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Premium amount must be positive");
         }
         
     }
 
-    public static void validatePaymentAmount(double amount) {
+    public static void validatePaymentAmount(BigDecimal amount) {
         validatePositiveNumber(amount, "Payment amount must be positive");
     }
 }

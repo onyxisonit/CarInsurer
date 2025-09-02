@@ -1,11 +1,13 @@
 package com.insurer.entities;
+import java.math.BigDecimal;
+
 
 public class Account {
     private String accountId;
     private String customerId;
-    private double balance;
+    private BigDecimal balance;
 
-    public Account(String accountId, String customerId, double balance) {
+    public Account(String accountId, String customerId, BigDecimal balance) {
         this.accountId = accountId;
         this.customerId = customerId;
         this.balance = balance;
@@ -27,25 +29,25 @@ public class Account {
         this.customerId = customerId;
     }
 
-    public double getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void setBalance(double balance) {
+    public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
 
-    public void credit(double amount) {
-        if (amount > 0) {
-            this.balance += amount;
+    public void credit(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) > 0) {
+            this.balance = this.balance.add(amount);
         } else {
             throw new IllegalArgumentException("Amount must be positive");
         }
     }
 
-    public void debit(double amount) {
-        if (amount > 0 && amount <= balance) {
-            this.balance -= amount;
+    public void debit(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) > 0 && amount.compareTo(balance) <= 0) {
+            this.balance = this.balance.subtract(amount);
         } else {
             throw new IllegalArgumentException("Invalid debit amount");
         }
