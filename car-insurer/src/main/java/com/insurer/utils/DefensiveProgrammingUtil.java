@@ -55,6 +55,10 @@ public class DefensiveProgrammingUtil {
         if (p.getPremiumAmount() == null || p.getPremiumAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Premium amount must be positive");
         }
+
+        if (p.getCoverageType() == null) {
+            throw new IllegalArgumentException("Insurance type cannot be null");
+        }
         
     }
 

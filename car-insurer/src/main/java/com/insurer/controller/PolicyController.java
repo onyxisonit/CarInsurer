@@ -32,7 +32,7 @@ public class PolicyController {
     @PostMapping("/issue")
     public ResponseEntity<Policy> issuePolicy(@Valid @RequestBody IssuePolicyRequest req) {
         Customer customer = new Customer(req.customerId(), "Test User", "test@email.com"); 
-        Policy policy = policyService.issuePolicy(customer, req.coverageDetails(), req.premiumAmount()); // Assuming this method exists
+        Policy policy = policyService.issuePolicy(customer, req.coverageDetails(), req.premiumAmount(), req.coverageType()); 
         return ResponseEntity.status(HttpStatus.CREATED).body(policy);
     }
 

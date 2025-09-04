@@ -9,11 +9,12 @@ public class Quote {
     private String coverageDetails;
     private BigDecimal premiumAmount;
     private LocalDateTime createdAt;
+    private CoverageType coverageType;
 
     public Quote() {
     }
 
-    public Quote(String quoteId, String customerId, String coverageDetails, BigDecimal premiumAmount, LocalDateTime createdAt) {
+    public Quote(String quoteId, String customerId, String coverageDetails, BigDecimal premiumAmount, LocalDateTime createdAt, CoverageType coverageType) {
         this.quoteId = quoteId;
         this.customerId = customerId;
         this.coverageDetails = coverageDetails;
@@ -59,5 +60,13 @@ public class Quote {
     
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public CoverageType getCoverageType() {
+        return coverageType;
+    }
+
+    public void setCoverageType(CoverageType coverageType) {
+        this.coverageType = coverageType;
     }
 }

@@ -28,7 +28,7 @@ public class QuoteController {
     @PostMapping("/generate")
     public ResponseEntity<Quote> generateQuote(@Valid @RequestBody GenerateQuoteRequest req) {
         Customer customer = new Customer(req.customerId(), "Test User", "test@email.com");
-        Quote quote = quoteService.generateQuote(customer, req.coverageDetails(), req.premiumAmount());
+        Quote quote = quoteService.generateQuote(customer, req.coverageDetails(), req.premiumAmount(), req.coverageType());
         return ResponseEntity.status(HttpStatus.CREATED).body(quote);
     }
 

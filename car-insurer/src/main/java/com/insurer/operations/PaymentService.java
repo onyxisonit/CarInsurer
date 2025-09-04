@@ -5,7 +5,7 @@ import com.insurer.entities.Policy;
 import com.insurer.utils.LoggingUtil;
 import com.insurer.utils.DefensiveProgrammingUtil;
 import java.math.BigDecimal;
-
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,7 +30,7 @@ public class PaymentService {
         Payment payment = new Payment();
         payment.setPolicyId(policy.getPolicyId());
         payment.setAmount(amount);
-        payment.setPaymentDate(java.time.LocalDateTime.now());
+        payment.setPaymentDate(LocalDateTime.now());
 
         paymentHistory.add(payment);
         LoggingUtil.logInfo("Payment made for policy ID: " + policy.getPolicyId() + ", Amount: " + amount);
