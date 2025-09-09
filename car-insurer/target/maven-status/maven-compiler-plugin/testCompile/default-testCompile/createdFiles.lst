@@ -1,0 +1,5 @@
+com/insurer/CarInsurerApplicationTests.class
+com/operations/ClaimServiceTest.class
+com/operations/PaymentServiceTest.class
+com/operations/QuoteServiceTest.class
+com/operations/PolicyServiceTest.class

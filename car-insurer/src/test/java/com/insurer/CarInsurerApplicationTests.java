@@ -1,10 +1,9 @@
 package com.insurer;
 
+import static org.junit.Assert.assertNotNull;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import com.insurer.controller.QuoteController;
 import com.insurer.operations.PolicyService;
@@ -25,11 +24,11 @@ public class CarInsurerApplicationTests {
 
     @Test
     void quoteControllerLoads() {
-        assertThat(quoteController).isNotNull();
+        assertNotNull(quoteController);
     }
 
     @Test
     void policyServiceLoads() {
-        assertThat(policyService).isNotNull();
+        assertNotNull(policyService);
     }
 }
